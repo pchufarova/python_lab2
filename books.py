@@ -59,11 +59,9 @@ def find_popular(file, number): # можно задать нужное кол-в
     # сортировка по кол-ву взятых книг от больш. к меньш.
     s_titles = dict(sorted(counter.items(), key=lambda i: i[1], reverse=True))
     print('Самые популярные книги:')
-    c = 0
-    for title in s_titles:
-        if c < number:
-            print(f'{c + 1}. {title}. Взято книг: {s_titles[title]}.')
-            c += 1
+    for i, title in enumerate(s_titles, 1):
+        if i < number:
+            print(f'{i}. {title}. Взято книг: {s_titles[title]}.')
 
 
 def get_publishers():
@@ -73,7 +71,7 @@ def get_publishers():
             reader = csv.DictReader(f, delimiter=';')
             for r in reader:
                 publishers.add(r['Publisher'])
-    sorted_publ = sorted(list(publishers))
+    sorted_publ = sorted(publishers)
     print('Издательства:')
     print(', '.join(sorted_publ))
 
@@ -81,9 +79,9 @@ def get_publishers():
 
 if __name__ == '__main__':
     with open('books.csv') as books_list:
-        get_titles_num(books_list, int(input('Сколько символов? ')))
-        find_author(books_list, input('Автор? '))
-        generate_library_link(books_list, input('Имя файла: '))
-        find_popular(books_list, int(input('Сколько книг? ')))
-        # get_publishers()
+        # get_titles_num(books_list, int(input('Сколько символов? ')))
+        # find_author(books_list, input('Автор? '))
+        # generate_library_link(books_list, input('Имя файла: '))
+        # find_popular(books_list, int(input('Сколько книг? ')))
+        get_publishers()
         
